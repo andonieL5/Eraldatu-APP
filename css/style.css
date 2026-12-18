@@ -1,0 +1,517 @@
+/* ======================================================================
+   ERALDATU · style.css  — iluna, indartsua, erabakia
+   ====================================================================== */
+:root {
+  --bg: #0a0b0f;
+  --bg2: #10121a;
+  --card: #151821;
+  --card2: #1c202b;
+  --line: rgba(255, 255, 255, .09);
+  --ink: #f5f6f8;
+  --mute: #9aa1b2;
+  --acc: #1fb6ff;
+  --acc2: #6ee7ff;
+  --acc-soft: rgba(31, 182, 255, .16);
+  --acc-glow: rgba(31, 182, 255, .35);
+  --ease: cubic-bezier(.2, .85, .25, 1);
+  --disp: "Barlow Condensed", "Oswald", "Archivo Narrow", "Roboto Condensed", "Arial Narrow", "sans-serif-condensed", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+/* Mailen koloreak: hotzetik beroara (intentsitatea) */
+body[data-maila="1"] { --acc: #1fb6ff; --acc2: #6ee7ff; --acc-soft: rgba(31,182,255,.16); --acc-glow: rgba(31,182,255,.35); }
+body[data-maila="2"] { --acc: #ff7a1a; --acc2: #ffbb4d; --acc-soft: rgba(255,122,26,.16); --acc-glow: rgba(255,122,26,.35); }
+body[data-maila="3"] { --acc: #ff3b5c; --acc2: #ff8a5c; --acc-soft: rgba(255,59,92,.16); --acc-glow: rgba(255,59,92,.38); }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { font-family: var(--body); color: var(--ink); background: var(--bg); -webkit-user-select: none; user-select: none; touch-action: manipulation; transition: --acc .6s; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+h1, h2, h3, p { margin: 0; }
+svg { display: block; }
+[hidden] { display: none !important; }
+input { font: inherit; }
+a { color: var(--acc2); }
+
+/* ---------- Atzealdea ---------- */
+#atzeko { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: linear-gradient(180deg, #0a0b0f, #0d0f16 60%, #0a0b0f); }
+#atzeko .argia { position: absolute; width: 120vmax; height: 70vmax; right: -50vmax; top: -34vmax; background: radial-gradient(closest-side, var(--acc-glow), transparent 72%); opacity: .55; transition: background .6s; }
+#atzeko .marra { position: absolute; width: 140%; height: 18px; left: -20%; background: linear-gradient(90deg, transparent, var(--acc-soft), transparent); transform: rotate(-18deg); }
+#atzeko .m1 { bottom: 18%; } #atzeko .m2 { bottom: 12%; height: 6px; opacity: .8; }
+
+/* ---------- Pantailak ---------- */
+#app { position: fixed; inset: 0; z-index: 1; }
+.pantaila {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 18px calc(env(safe-area-inset-bottom, 0px) + 14px);
+  opacity: 0; visibility: hidden; transform: translateX(26px);
+  transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s .45s;
+}
+.pantaila.aktibo { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s; }
+.goiburua { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; flex: 0 0 auto; }
+.goiburua h2 { font-family: var(--disp); font-style: italic; text-transform: uppercase; font-weight: 800; font-size: 1.25rem; letter-spacing: .04em; }
+.hutsa { width: 42px; }
+.edukia { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 12px 2px 24px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.edukia::-webkit-scrollbar { display: none; }
+.marka { display: flex; align-items: center; gap: 8px; font-family: var(--disp); font-style: italic; font-weight: 900; font-size: 1.35rem; letter-spacing: .08em; text-transform: uppercase; }
+.marka svg { width: 32px; height: 32px; }
+.atzera { width: 42px; height: 42px; border-radius: 8px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); transition: transform .2s var(--ease); }
+.atzera:active { transform: scale(.9); }
+.atzera svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.txapa { display: inline-block; padding: 6px 12px; border-radius: 4px; font-family: var(--disp); font-style: italic; font-weight: 800; font-size: .92rem; letter-spacing: .06em; text-transform: uppercase; color: #0a0b0f; background: linear-gradient(90deg, var(--acc), var(--acc2)); transform: skewX(-8deg); white-space: nowrap; }
+.txapa.argia { background: var(--card2); color: var(--ink); border: 1px solid var(--line); }
+.marka-taldea { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.marka-taldea .marka b, .marka-taldea .txapa { overflow: hidden; text-overflow: ellipsis; }
+.ezarpen-botoia { flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); transition: border-color .2s, transform .15s var(--ease); }
+.ezarpen-botoia:active { transform: scale(.9); border-color: var(--acc); }
+.ezarpen-botoia svg { width: 20px; height: 20px; fill: none; stroke: var(--acc2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.titulua { font-family: var(--disp); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 2.3rem; line-height: 1; letter-spacing: .01em; }
+.azpi { color: var(--mute); font-weight: 500; line-height: 1.5; margin: 10px 0 20px; }
+.oharra { color: var(--mute); font-size: .83rem; line-height: 1.5; margin-top: 14px; }
+.txartela { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.atal-izena { margin: 24px 2px 10px; font-family: var(--disp); font-style: italic; font-weight: 800; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; color: var(--acc2); }
+
+/* ---------- Botoiak ---------- */
+.behe-botoia { flex: 0 0 auto; padding-top: 10px; }
+.btn {
+  position: relative; overflow: hidden; width: 100%; height: 58px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--disp); font-style: italic; font-weight: 900; font-size: 1.3rem; letter-spacing: .1em; text-transform: uppercase; color: #0a0b0f;
+  background: linear-gradient(90deg, var(--acc), var(--acc2)); transform: skewX(-8deg);
+  box-shadow: 0 10px 28px var(--acc-glow), 0 3px 0 rgba(0, 0, 0, .35);
+  transition: transform .15s var(--ease), box-shadow .15s var(--ease);
+}
+.btn > span { display: inline-block; transform: skewX(8deg); }
+.btn:active { transform: skewX(-8deg) translateY(3px); box-shadow: 0 4px 14px var(--acc-glow); }
+.btn.bigarren { background: var(--card2); color: var(--ink); border: 1px solid var(--line); box-shadow: none; height: 52px; font-size: 1.1rem; }
+.btn::after { content: ""; position: absolute; top: 0; left: -50%; width: 30%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent); animation: distiratu 3.8s ease-in-out infinite; }
+.btn.bigarren::after { display: none; }
+@keyframes distiratu { 0%, 55% { left: -50%; } 100% { left: 140%; } }
+.ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,.5); transform: scale(0); animation: uhina .6s ease-out forwards; pointer-events: none; }
+@keyframes uhina { to { transform: scale(4); opacity: 0; } }
+.botoi-borobila { width: 80px; height: 80px; border-radius: 50%; display: grid; place-items: center; color: #0a0b0f; background: linear-gradient(135deg, var(--acc), var(--acc2)); box-shadow: 0 10px 26px var(--acc-glow), 0 3px 0 rgba(0,0,0,.35); transition: transform .15s var(--ease); }
+.botoi-borobila:active { transform: scale(.92); }
+.botoi-borobila svg { width: 30px; height: 30px; }
+
+/* ---------- Ongietorria / amaiera ---------- */
+.hasiera-edukia { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+.logo-handia { position: relative; width: min(46vw, 190px); aspect-ratio: 1; display: grid; place-items: center; }
+.logo-handia::before { content: ""; position: absolute; inset: 4%; border: 2px solid var(--line); background: var(--card); transform: rotate(45deg); border-radius: 22%; box-shadow: 0 0 60px var(--acc-soft), inset 0 0 0 6px rgba(255,255,255,.02); }
+.logo-handia svg { position: relative; width: 64%; height: 64%; filter: drop-shadow(0 0 18px var(--acc-glow)); }
+.izenburua { font-family: var(--disp); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: clamp(3rem, 16vw, 4.4rem); letter-spacing: .12em; margin-top: 34px; line-height: 1; background: linear-gradient(90deg, #fff, var(--acc2) 70%, var(--acc)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.izenburua.txikia { font-size: clamp(2.4rem, 12vw, 3.2rem); margin-top: 26px; }
+.lemma { color: var(--mute); font-family: var(--disp); font-style: italic; font-weight: 700; font-size: 1.25rem; letter-spacing: .16em; text-transform: uppercase; max-width: 30ch; line-height: 1.35; }
+#hasiera.aktibo .logo-handia { animation: sartu .8s var(--ease) both; }
+#hasiera.aktibo .izenburua { animation: sartu .8s .12s var(--ease) both; }
+#hasiera.aktibo .lemma { animation: sartu .8s .24s var(--ease) both; }
+@keyframes sartu { from { opacity: 0; transform: translateY(24px) skewX(-6deg); } to { opacity: 1; transform: none; } }
+.amaiera-datuak { display: flex; gap: 10px; margin-top: 20px; width: 100%; }
+.amaiera-datuak .txartela { flex: 1; padding: 14px 6px; text-align: center; }
+.amaiera-datuak b { display: block; font-family: var(--disp); font-style: italic; font-weight: 900; font-size: 1.9rem; color: var(--acc2); line-height: 1; }
+.amaiera-datuak small { color: var(--mute); font-weight: 700; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+.amaiera-lorpenak { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.amaiera-lorpenak .txartela { padding: 12px 16px; font-weight: 800; color: var(--acc2); border-left: 4px solid var(--acc); }
+
+/* ---------- Formularioa ---------- */
+.eremua { display: block; margin-bottom: 16px; }
+.eremua > span { display: block; font-family: var(--disp); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: .9rem; color: var(--acc2); margin-bottom: 6px; }
+.eremua input { width: 100%; height: 56px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 1.2rem; font-weight: 700; outline: none; -webkit-user-select: text; user-select: text; transition: border-color .2s, box-shadow .2s; }
+.eremua input::placeholder { color: #5d6475; font-weight: 500; }
+.eremua input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
+.eremua-sliderra { padding: 14px 16px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.eremua-sliderra > span { margin-bottom: 2px; }
+.adina-irak { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin: 2px 0 10px; }
+.adina-irak b { font-family: var(--disp); font-style: italic; font-weight: 900; font-size: 2.8rem; line-height: 1; color: var(--acc2); }
+.adina-irak small { font-weight: 700; color: var(--mute); text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+.eremua-sliderra input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 36px; background: transparent; margin: 0; }
+.eremua-sliderra input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--acc2), var(--acc)); }
+.eremua-sliderra input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--acc2), var(--acc)); }
+.eremua-sliderra input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 50%; background: #fff; border: 4px solid var(--acc); box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+.eremua-sliderra input[type="range"]::-moz-range-thumb { width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 4px solid var(--acc); box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+.adina-eskala { display: flex; justify-content: space-between; font-size: .75rem; font-weight: 700; color: var(--mute); margin-top: 2px; }
+.musika-motak { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
+.musika-txapa { padding: 9px 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); color: var(--mute); font-weight: 700; font-size: .85rem; transition: border-color .2s, color .2s, background .2s; }
+.musika-txapa.aukeratua { border-color: var(--acc); color: #0a0b0f; background: linear-gradient(90deg, var(--acc), var(--acc2)); }
+.errorea { color: #ff6b81; font-weight: 700; min-height: 1.2em; margin: -4px 0 4px; font-size: .9rem; }
+
+/* ---------- Mezu berezia ---------- */
+.mezu-edukia { justify-content: center; }
+.mezu-txartela { width: 100%; text-align: left; padding: 26px 22px; background: linear-gradient(160deg, var(--card2), var(--card)); border: 1px solid var(--line); border-left: 5px solid var(--acc); border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.45), 0 0 60px var(--acc-soft); }
+.mezu-txartela small { font-family: var(--disp); font-style: italic; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--acc2); font-size: .85rem; }
+.mezu-txartela h2 { font-family: var(--disp); font-style: italic; text-transform: uppercase; font-weight: 900; font-size: 2.4rem; line-height: 1; margin: 8px 0 14px; }
+.mezu-txartela p { line-height: 1.6; font-weight: 500; margin-top: 10px; color: #dfe3ec; font-size: 1.02rem; }
+.mezu-txartela .sinadura { font-family: var(--disp); font-style: italic; font-weight: 800; color: var(--acc2); margin-top: 18px; font-size: 1.3rem; letter-spacing: .04em; }
+#mezua.aktibo .mezu-txartela { animation: sartu .9s var(--ease) both; }
+
+/* ---------- Arloak ---------- */
+.arlo-zerrenda { display: flex; flex-direction: column; gap: 10px; }
+.arlo-txartela { display: flex; align-items: center; gap: 14px; padding: 16px; text-align: left; border: 2px solid var(--line); border-radius: 10px; background: var(--card); transition: border-color .2s, background .2s, transform .15s; }
+.arlo-txartela:active { transform: scale(.98); }
+.arlo-txartela.aukeratua { border-color: var(--acc); background: linear-gradient(90deg, var(--acc-soft), var(--card) 70%); }
+.arlo-txartela b { display: block; font-family: var(--disp); font-style: italic; text-transform: uppercase; font-weight: 800; font-size: 1.25rem; letter-spacing: .03em; }
+.arlo-txartela small { color: var(--mute); font-weight: 500; font-size: .84rem; line-height: 1.35; display: block; margin-top: 2px; }
+.arlo-txartela .tik { margin-left: auto; flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; }
+.arlo-txartela.aukeratua .tik { background: var(--acc); border-color: var(--acc); }
+.arlo-txartela .tik svg { width: 14px; height: 14px; fill: none; stroke: #0a0b0f; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.arlo-txartela.aukeratua .tik svg { opacity: 1; }
+
+/* ---------- Menua ---------- */
+.kaixo small { color: var(--mute); font-weight: 600; letter-spacing: .04em; }
+.kaixo h2 { font-family: var(--disp); font-style: italic; text-transform: uppercase; font-weight: 900; font-size: 2.2rem; line-height: 1; margin-top: 2px; }
+.hero { position: relative; overflow: hidden; margin-top: 14px; padding: 18px 18px 16px; border-radius: 10px; background: linear-gradient(135deg, var(--card2), var(--card)); border: 1px solid var(--line); }
+.hero::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: linear-gradient(180deg, var(--acc2), var(--acc)); z-index: 0; }
+.hero::after { content: ""; position: absolute; right: -30px; top: -20px; width: 150px; height: 200px; background: linear-gradient(135deg, var(--acc-soft), transparent); transform: skewX(-18deg); z-index: 0; pointer-events: none; }
+.hero-goi { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; font-family: var(--disp); font-style: italic; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: .86rem; color: var(--mute); }
+.hero-goi b { color: var(--acc2); white-space: normal; text-align: right; overflow-wrap: break-word; }
+.hero-zenbakia { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 2px 0 2px; min-width: 0; }
+.hero-zenbakia b { font-family: var(--disp); font-style: italic; font-weight: 900; font-size: clamp(2.8rem, 15vw, 5.4rem); line-height: 1.05; background: linear-gradient(180deg, #fff, var(--acc2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-zenbakia span { font-family: var(--disp); font-style: italic; font-weight: 800; font-size: clamp(1.1rem, 5vw, 1.6rem); color: var(--mute); }
+.hero-azpi { position: relative; z-index: 1; font-weight: 700; font-size: .86rem; color: #d6dae4; letter-spacing: .02em; margin-bottom: 12px; overflow-wrap: break-word; }
+.segmentuak { position: relative; display: grid; grid-template-columns: repeat(31, 1fr); gap: 3px; }
+.segmentuak i { height: 8px; background: rgba(255,255,255,.1); transform: skewX(-18deg); border-radius: 1px; }
+.segmentuak i.egina { background: linear-gradient(90deg, var(--acc), var(--acc2)); }
+.segmentuak i.gaur { background: #fff; animation: taupada 1.4s ease-in-out infinite; }
+@keyframes taupada { 50% { opacity: .35; } }
+.mezua { margin-top: 12px; padding: 14px 16px; border-left: 4px solid var(--acc); }
+.mezua small { color: var(--acc2); font-family: var(--disp); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; }
+.mezua p { margin-top: 4px; font-weight: 700; font-size: 1.02rem; line-height: 1.35; }
+.erronkak { margin-top: 12px; padding: 14px 14px 6px; }
+.erronka-buru { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.erronka-buru b { font-family: var(--disp); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: 1rem; }
+.erronka-buru span { color: var(--acc2); font-weight: 800; font-size: .85rem; }
+.erronka { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0; text-align: left; border-top: 1px solid var(--line); }
+.erronka:first-of-type { border-top: 0; }
+.erronka .kutxa { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 6px; border: 2px solid #4b5163; display: grid; place-items: center; transition: all .25s var(--ease); }
+.erronka .kutxa svg { width: 16px; height: 16px; fill: none; stroke: #0a0b0f; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transform: scale(0); transition: transform .25s var(--ease); }
+.erronka.egina .kutxa { background: linear-gradient(135deg, var(--acc2), var(--acc)); border-color: transparent; box-shadow: 0 0 14px var(--acc-glow); }
+.erronka.egina .kutxa svg { transform: scale(1); }
+.erronka .nork { font-weight: 600; font-size: .95rem; line-height: 1.3; flex: 1; }
+.erronka.egina .nork { color: var(--mute); text-decoration: line-through; text-decoration-color: rgba(255,255,255,.3); }
+.erronka .xp { flex: 0 0 auto; font-family: var(--disp); font-style: italic; font-weight: 900; font-size: .95rem; color: var(--acc2); }
+.erangoa { margin-top: 12px; padding: 14px 16px; }
+.erangoa-goi { display: flex; justify-content: space-between; align-items: baseline; }
+.erangoa-goi small { color: var(--mute); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; }
+.erangoa-goi b { font-family: var(--disp); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 1.4rem; letter-spacing: .04em; }
+.erangoa-goi span { color: var(--acc2); font-weight: 800; font-size: .85rem; }
+.xp-barra { height: 10px; margin-top: 10px; background: rgba(255,255,255,.08); transform: skewX(-18deg); border-radius: 2px; overflow: hidden; }
+.xp-barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--acc), var(--acc2)); box-shadow: 0 0 14px var(--acc-glow); transition: width 1s var(--ease); }
+.hiru-saretak { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.hiru-saretak.bi-saretak { grid-template-columns: repeat(2, 1fr); }
+.txartela.txikia { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 4px; min-height: 92px; font-family: var(--disp); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; font-size: .92rem; text-align: center; line-height: 1.1; transition: transform .15s var(--ease), border-color .2s; }
+.txartela.txikia:active { transform: scale(.95); border-color: var(--acc); }
+.txartela.txikia svg { width: 26px; height: 26px; fill: none; stroke: var(--acc2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#menua .edukia { padding-bottom: 12px; }
+#menua.aktibo .hero, #menua.aktibo .mezua, #menua.aktibo .erronkak, #menua.aktibo .erangoa, #menua.aktibo .txartela.txikia, #menua.aktibo .kaixo { animation: sartu .6s var(--ease) both; }
+#menua.aktibo .hero { animation-delay: .05s; } #menua.aktibo .mezua { animation-delay: .1s; } #menua.aktibo .erronkak, #menua.aktibo .erangoa { animation-delay: .15s; }
+
+/* ---------- Egutegia ---------- */
+.hilabete-buru { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; margin-bottom: 12px; }
+.hilabete-buru h3 { font-family: var(--disp); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 1.5rem; }
+.hilabete-buru p { color: var(--mute); font-weight: 600; font-size: .85rem; margin-top: 2px; }
+.egun-sareta { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; padding: 12px; }
+.egun { aspect-ratio: 1; border-radius: 6px; display: grid; place-items: center; font-family: var(--disp); font-style: italic; font-weight: 800; font-size: 1.1rem; color: #5d6475; background: var(--card2); border: 1px solid var(--line); position: relative; }
+.egun.egina { color: #0a0b0f; background: linear-gradient(135deg, var(--acc2), var(--acc)); border-color: transparent; box-shadow: 0 4px 12px var(--acc-soft); }
+.egun.gaur { color: #fff; border: 2px solid var(--acc); background: var(--acc-soft); animation: taupada2 1.6s ease-in-out infinite; font-size: 1.25rem; }
+@keyframes taupada2 { 50% { box-shadow: 0 0 0 5px var(--acc-soft); } }
+.azalpen-lerroa { display: flex; gap: 14px; flex-wrap: wrap; margin: 14px 2px 4px; font-size: .78rem; font-weight: 700; color: var(--mute); }
+.azalpen-lerroa i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.hilabete-ilarak { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+.hil { padding: 10px 2px; border-radius: 6px; text-align: center; font-weight: 700; font-size: .72rem; background: var(--card); border: 1px solid var(--line); color: var(--mute); line-height: 1.25; }
+.hil b { display: block; font-family: var(--disp); font-style: italic; font-size: 1.3rem; color: var(--ink); }
+.hil.uneko { border-color: var(--acc); color: var(--acc2); }
+
+/* ---------- Aurrerapena ---------- */
+.estatistika-sareta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.estat { padding: 14px 16px; }
+.estat small { color: var(--mute); font-weight: 700; font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; }
+.estat b { display: block; font-family: var(--disp); font-style: italic; font-weight: 900; font-size: 2.2rem; line-height: 1; color: var(--acc2); margin-top: 4px; }
+.aholku-txartela { margin-top: 12px; padding: 16px; border-left: 4px solid var(--acc); }
+.aholku-txartela small { color: var(--acc2); font-family: var(--disp); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; }
+.aholku-txartela p { margin-top: 6px; font-weight: 600; line-height: 1.5; }
+.lorpen-sareta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lorpena { padding: 12px; display: flex; gap: 10px; align-items: center; opacity: .45; filter: grayscale(1); }
+.lorpena.lortua { opacity: 1; filter: none; }
+.lorpena .su { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; color: #0a0b0f; font-size: 1.1rem; background: linear-gradient(135deg, var(--acc2), var(--acc)); }
+.lorpena b { display: block; font-family: var(--disp); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: .95rem; line-height: 1.1; }
+.lorpena small { color: var(--mute); font-weight: 600; font-size: .72rem; line-height: 1.25; display: block; margin-top: 2px; }
+
+/* ---------- Ezarpenak ---------- */
+.zerrenda { padding: 4px 16px; }
+.lerroa { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; position: relative; cursor: pointer; width: 100%; text-align: left; }
+.lerroa + .lerroa { border-top: 1px solid var(--line); }
+.lerro-testua b { display: block; font-size: 1rem; font-weight: 700; }
+.lerro-testua small { display: block; color: var(--mute); font-weight: 500; font-size: .82rem; margin-top: 2px; line-height: 1.35; }
+.lerroa .gezia { color: var(--acc2); font-family: var(--disp); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; }
+.aldagailua { position: absolute; opacity: 0; pointer-events: none; }
+.aldagai-ikusgarria { position: relative; flex: 0 0 auto; width: 56px; height: 32px; border-radius: 6px; background: #2a2f3d; transition: background .3s var(--ease); transform: skewX(-8deg); }
+.aldagai-ikusgarria::after { content: ""; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 4px; background: #fff; transition: transform .3s var(--ease); }
+.aldagailua:checked + .aldagai-ikusgarria { background: linear-gradient(90deg, var(--acc), var(--acc2)); }
+.aldagailua:checked + .aldagai-ikusgarria::after { transform: translateX(24px); }
+.mailak { display: flex; flex-direction: column; gap: 10px; }
+.maila-txartela { display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; border: 2px solid var(--line); border-radius: 10px; background: var(--card); transition: border-color .2s, transform .15s; }
+.maila-txartela:active { transform: scale(.98); }
+.maila-txartela.aukeratua { border-color: var(--m-acc); background: var(--card2); }
+.maila-zenbaki { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; font-family: var(--disp); font-style: italic; font-weight: 900; font-size: 1.5rem; color: #0a0b0f; background: linear-gradient(135deg, var(--m-acc2), var(--m-acc)); transform: skewX(-8deg); }
+.maila-txartela b { display: block; font-family: var(--disp); font-style: italic; text-transform: uppercase; font-weight: 800; font-size: 1.15rem; letter-spacing: .04em; }
+.maila-txartela small { color: var(--mute); font-weight: 500; font-size: .82rem; }
+.maila-txartela .tik { margin-left: auto; width: 24px; height: 24px; border-radius: 50%; background: var(--m-acc); display: none; place-items: center; }
+.maila-txartela.aukeratua .tik { display: grid; }
+.maila-txartela .tik svg { width: 14px; height: 14px; fill: none; stroke: #0a0b0f; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.profil-txartela { padding: 16px; display: flex; align-items: center; gap: 14px; }
+.avatara { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 8px; display: grid; place-items: center; font-family: var(--disp); font-style: italic; font-weight: 900; font-size: 1.8rem; color: #0a0b0f; background: linear-gradient(135deg, var(--acc2), var(--acc)); transform: skewX(-8deg); }
+.profil-txartela b { display: block; font-family: var(--disp); font-style: italic; text-transform: uppercase; font-weight: 900; font-size: 1.5rem; line-height: 1; }
+.profil-txartela small { color: var(--mute); font-weight: 600; font-size: .85rem; }
+
+/* ---------- Eguneko plana ---------- */
+.plan-laburpena { display: flex; gap: 10px; margin-bottom: 12px; }
+.plan-laburpena .txartela { flex: 1; padding: 12px 6px; text-align: center; }
+.plan-laburpena b { display: block; font-family: var(--disp); font-style: italic; font-weight: 900; font-size: 1.6rem; color: var(--acc2); line-height: 1; }
+.plan-laburpena small { color: var(--mute); font-weight: 700; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; }
+.plan-zerrenda { display: flex; flex-direction: column; gap: 8px; }
+.plan-lerroa { display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border-radius: 10px; }
+.plan-lerroa.egina { opacity: .5; }
+.plan-lerroa.orain { border-color: var(--acc); background: var(--card2); }
+.plan-lerroa .mini { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 8px; background: #dff0fb; overflow: hidden; }
+.plan-lerroa .mini img { width: 100%; height: 100%; object-fit: cover; }
+.plan-lerroa .nor { min-width: 0; flex: 1; }
+.plan-lerroa .nor b { display: block; font-size: .92rem; line-height: 1.2; font-weight: 700; }
+.plan-lerroa .nor small { color: var(--mute); font-weight: 600; font-size: .75rem; }
+.plan-lerroa .seg { flex: 0 0 auto; font-family: var(--disp); font-style: italic; font-weight: 900; color: var(--acc2); font-size: 1.15rem; }
+#eguna .edukia { padding-bottom: 12px; }
+
+/* ---------- Ariketaren aurrebista ---------- */
+.aurrerapen-puntuak { flex: 1; display: flex; gap: 4px; justify-content: center; padding: 0 8px; }
+.aurrerapen-puntuak i { height: 7px; flex: 1; max-width: 28px; background: rgba(255,255,255,.12); transform: skewX(-18deg); border-radius: 1px; transition: background .4s; }
+.aurrerapen-puntuak i.egina { background: var(--acc); }
+.aurrerapen-puntuak i.orain { background: #fff; box-shadow: 0 0 10px var(--acc-glow); }
+
+.irudi-kutxa { position: relative; flex: 0 0 auto; margin: 8px auto 0; width: min(100%, 40dvh); aspect-ratio: 1; border-radius: 14px; background: #dff0fb; overflow: hidden; box-shadow: 0 0 0 2px var(--acc), 0 18px 44px var(--acc-soft), 0 0 40px var(--acc-soft); }
+.irudi-kutxa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.irudi-kutxa.prest img { opacity: 1; }
+.irudi-kutxa.anim img.a0 { animation: irudiA 2.2s ease-in-out infinite; }
+.irudi-kutxa.anim img.a1 { animation: irudiB 2.2s ease-in-out infinite; }
+@keyframes irudiA { 0%, 38% { opacity: 1; } 50%, 88% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes irudiB { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.irudi-kutxa .zain { position: absolute; inset: 0; background: linear-gradient(100deg, #dff0fb 20%, #eef8ff 40%, #dff0fb 60%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.irudi-kutxa.prest .zain, .irudi-kutxa.huts .zain { display: none; }
+.irudi-kutxa .irudi-errorea { position: absolute; inset: 0; display: none; place-items: center; padding: 20px; text-align: center; color: #44566b; font-weight: 700; line-height: 1.4; }
+.irudi-kutxa.huts .irudi-errorea { display: grid; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.irudi-kutxa.txikia { width: min(100%, 26dvh); border-radius: 12px; }
+
+.ariketa-izena { text-align: center; margin-top: 14px; flex: 0 0 auto; }
+.ariketa-izena small { color: var(--acc2); font-family: var(--disp); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .18em; font-size: .85rem; }
+.ariketa-izena h2 { font-family: var(--disp); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 1.8rem; line-height: 1.05; margin-top: 2px; letter-spacing: .01em; }
+.txapak { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.azalpena { flex: 1 1 0; min-height: 0; overflow-y: auto; margin-top: 12px; padding: 14px 16px; scrollbar-width: none; }
+.azalpena::-webkit-scrollbar { display: none; }
+.azalpena .jarrera { font-weight: 600; color: var(--mute); font-size: .9rem; line-height: 1.4; margin-bottom: 10px; }
+.azalpena ol { margin: 0; padding: 0; list-style: none; counter-reset: p; display: flex; flex-direction: column; gap: 9px; }
+.azalpena li { counter-increment: p; display: flex; gap: 10px; font-weight: 500; font-size: .95rem; line-height: 1.4; }
+.azalpena li::before { content: counter(p); flex: 0 0 auto; width: 24px; height: 24px; border-radius: 5px; display: grid; place-items: center; font-family: var(--disp); font-style: italic; font-size: .95rem; font-weight: 900; color: #0a0b0f; background: linear-gradient(135deg, var(--acc2), var(--acc)); margin-top: 1px; }
+.azalpena .aholkua { margin-top: 12px; padding: 10px 12px; border-radius: 6px; border-left: 3px solid var(--acc); background: var(--acc-soft); font-weight: 600; font-size: .88rem; line-height: 1.4; }
+.pantaila.aktibo .irudi-kutxa { animation: igo .6s var(--ease) both; }
+@keyframes igo { from { opacity: 0; transform: translateY(22px) scale(.95); } to { opacity: 1; transform: none; } }
+
+/* ---------- Kronometroa ---------- */
+.eraztun-eremua { flex: 1 1 auto; display: grid; place-items: center; min-height: 0; }
+.eraztuna { position: relative; width: min(66vw, 34dvh); aspect-ratio: 1; }
+.eraztuna svg { width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 0 14px var(--acc-glow)); }
+.eraztuna circle { fill: none; stroke-width: 11; }
+.eraztun-hondoa { stroke: rgba(255,255,255,.08); }
+.eraztun-aurrera { stroke-linecap: butt; stroke-dasharray: 552.92; stroke-dashoffset: 0; }
+.eraztun-zenbakia { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.eraztun-zenbakia b { font-family: var(--disp); font-style: italic; font-weight: 900; font-size: clamp(4.6rem, 26vw, 6.8rem); line-height: .95; color: #fff; font-variant-numeric: tabular-nums; }
+.eraztun-zenbakia small { color: var(--acc2); font-family: var(--disp); font-style: italic; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 1rem; margin-top: 2px; }
+.eraztuna.taupada b { animation: taupadaz .45s var(--ease); }
+@keyframes taupadaz { 0% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.eraztuna.amaitzen .eraztun-aurrera { animation: kolore .5s ease-in-out infinite alternate; }
+@keyframes kolore { to { filter: brightness(1.35); } }
+.kontrolak { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 8px 0 4px; }
+.kontrolak .btn.bigarren { width: auto; min-width: 150px; padding: 0 24px; height: 58px; }
+.hurrengo-oharra { text-align: center; color: var(--mute); font-weight: 600; font-size: .85rem; min-height: 1.4em; margin-top: 8px; }
+#kronometroa .ariketa-izena { margin-top: 10px; }
+#kronometroa .ariketa-izena h2 { font-size: 1.4rem; }
+
+/* ---------- Modala, toast, konfeti ---------- */
+.modala { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(0,0,0,.7); backdrop-filter: blur(4px); animation: lausoa .25s; }
+.modal-kutxa { width: 100%; max-width: 380px; padding: 24px 22px 20px; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--acc); border-radius: 10px; animation: gora .4s var(--ease); }
+.modal-kutxa h3 { font-family: var(--disp); font-style: italic; text-transform: uppercase; font-weight: 900; font-size: 1.6rem; }
+.modal-kutxa p { margin-top: 10px; color: #c9ceda; font-weight: 500; line-height: 1.5; }
+.modal-botoiak { display: flex; gap: 12px; margin-top: 20px; }
+.modal-botoiak .btn { flex: 1; height: 50px; font-size: 1.05rem; }
+@keyframes lausoa { from { opacity: 0; } }
+@keyframes gora { from { opacity: 0; transform: translateY(26px) scale(.95); } }
+.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 14px); z-index: 60; transform: translate(-50%, -150%); padding: 12px 20px; border-radius: 6px; font-weight: 800; color: #0a0b0f; background: linear-gradient(90deg, var(--acc), var(--acc2)); box-shadow: 0 14px 30px rgba(0,0,0,.5); transition: transform .45s var(--ease); max-width: 90vw; text-align: center; pointer-events: none; }
+.toast.ikusi { transform: translate(-50%, 0); }
+#konfeti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+
+@media (max-height: 700px) {
+  .irudi-kutxa { width: min(100%, 34dvh); }
+  .hero-zenbakia b { font-size: 4.4rem; }
+  .btn { height: 54px; }
+  .azalpena li { font-size: .9rem; }
+}
+@media (min-width: 560px) { #app { max-width: 480px; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; } }
+
+
+/* ======================================================================
+   v8 · tipografia garbia: zuzena, handiagoa, irakurgarria
+   ====================================================================== */
+:root { --disp: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+body { font-size: 17px; font-variant-numeric: lining-nums tabular-nums; }
+.goiburua h2, .marka, .txapa, .titulua, .atal-izena, .btn, .izenburua, .lemma, .amaiera-datuak b, .amaiera-datuak small,
+.eremua > span, .adina-irak b, .adina-irak small, .mezu-txartela small, .mezu-txartela h2, .mezu-txartela .sinadura,
+.arlo-txartela b, .kaixo h2, .hero-goi, .hero-goi b, .hero-zenbakia b, .hero-zenbakia span, .mezua small,
+.erronka-buru b, .erronka .xp, .erangoa-goi b, .erangoa-goi small, .txartela.txikia {
+  font-family: var(--disp); font-style: normal; text-transform: none; letter-spacing: 0;
+}
+.txapa { transform: none; border-radius: 999px; font-size: .9rem; font-weight: 700; padding: 6px 14px; }
+.goiburua h2 { font-size: 1.3rem; font-weight: 700; }
+.marka { font-size: 1.3rem; font-weight: 800; }
+.titulua { font-size: 2rem; font-weight: 800; line-height: 1.15; }
+.azpi { font-size: 1.05rem; }
+.btn { font-size: 1.25rem; font-weight: 800; }
+.izenburua { font-size: clamp(2.8rem, 14vw, 4rem); font-weight: 800; letter-spacing: .01em; }
+.lemma { font-size: 1.2rem; font-weight: 600; }
+.atal-izena { font-size: 1rem; font-weight: 700; color: var(--mute); }
+.eremua > span { font-size: 1rem; font-weight: 700; color: var(--ink); }
+.adina-irak b { font-size: 3rem; font-weight: 800; }
+.amaiera-datuak b { font-size: 2rem; font-weight: 800; }
+.amaiera-datuak small { font-size: .85rem; font-weight: 600; }
+
+/* menu nagusia: gutxiago, handiago, argiago */
+.kaixo small { font-size: 1rem; }
+.kaixo h2 { font-size: 2rem; font-weight: 800; line-height: 1.15; margin-top: 4px; }
+.hero { padding: 20px; }
+.hero::after { display: none; }
+.hero-goi { font-size: 1rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.hero-goi b { font-weight: 700; font-size: 1rem; }
+.hero-zenbakia { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 10px; margin: 10px 0 4px; }
+.hero-zenbakia span { font-size: 1.05rem; font-weight: 600; color: var(--mute); }
+.hero-zenbakia b { font-size: 3.6rem; font-weight: 800; line-height: 1; color: var(--acc2); background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+.hero-azpi { font-size: 1rem; font-weight: 500; line-height: 1.5; margin: 0 0 14px; color: #d6dae4; }
+.hil-barra { height: 10px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+.hil-barra i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--acc), var(--acc2)); }
+.hil-testua { margin-top: 8px; font-size: .95rem; font-weight: 600; color: var(--mute); }
+.mezua small, .erronka-buru b { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.mezua p { font-size: 1.05rem; font-weight: 500; line-height: 1.5; }
+.erronkak { padding: 16px 16px 6px; }
+.erronka-buru span { font-size: 1rem; font-weight: 700; }
+.erronka-azpi { margin: 2px 0 6px; color: var(--mute); font-size: .95rem; }
+.erronka { align-items: flex-start; padding: 14px 0; }
+.erronka .kutxa { width: 32px; height: 32px; margin-top: 2px; }
+.erronka .nork b { display: block; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+.erronka .nork small { display: block; margin-top: 2px; font-size: .9rem; font-weight: 500; color: var(--mute); line-height: 1.35; }
+.erronka.egina .nork b { color: var(--mute); }
+.erangoa-goi b { font-size: 1.3rem; font-weight: 800; }
+.erangoa-goi small { display: block; font-size: .9rem; font-weight: 500; color: var(--mute); }
+.erangoa-goi span { font-size: 1rem; }
+.xp-barra { transform: none; border-radius: 999px; }
+.txartela.txikia { font-size: 1.1rem; font-weight: 700; min-height: 88px; }
+.txartela.txikia svg { width: 28px; height: 28px; }
+.segmentuak i { transform: none; }
+.hero::before { border-radius: 10px 0 0 10px; }
+
+/* v8 · gainerako zenbaki eta etiketak ere zuzenak */
+*, *::before, *::after { font-style: normal !important; }
+.egun, .eraztun-zenbakia b, .eraztun-zenbakia small, .amaiera-datuak b, .ariketa-izena small, .aurrerapen-puntuak { font-family: var(--disp); text-transform: none; letter-spacing: 0; }
+.egun { font-weight: 700; font-size: 1.15rem; }
+.eraztun-zenbakia b { font-weight: 800; }
+.eraztun-zenbakia small { font-size: 1.05rem; font-weight: 600; }
+.btn { text-transform: none; letter-spacing: .01em; }
+.musika-txapa { min-height: 44px; font-size: 1rem; }
+
+/* ======================================================================
+   v9 · menu berria, egutegi erreala, logotipoaren letra
+   ====================================================================== */
+:root { --serifa: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif; }
+.marka b, .izenburua { font-family: var(--serifa); font-weight: 700; letter-spacing: .02em; }
+.marka b { font-size: 1.6rem; }
+.btn:disabled { opacity: .5; filter: grayscale(.5); box-shadow: none; }
+
+/* arloa + intentsitatea (menuaren hasieran) */
+.fokua { margin-top: 12px; padding: 6px 16px 16px; }
+.fokua-lerroa { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 12px 0; text-align: left; border-bottom: 1px solid var(--line); }
+.fokua-lerroa small, .fokua-maila small { display: block; color: var(--mute); font-size: .9rem; font-weight: 500; }
+.fokua-lerroa b { display: block; font-size: 1.2rem; font-weight: 800; margin-top: 2px; }
+.fokua-lerroa .gezia { color: var(--acc2); font-weight: 700; font-size: .95rem; flex: 0 0 auto; }
+.fokua-maila { padding-top: 12px; }
+.seg-taldea { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.seg-botoia { min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--mute); font-weight: 700; font-size: 1rem; transition: all .2s; }
+.seg-botoia.aukeratua { color: #0a0b0f; background: linear-gradient(135deg, var(--acc2), var(--acc)); border-color: transparent; }
+
+/* gaurko eguna eta erreka */
+.hero-goi span { color: var(--mute); }
+.hero-zenbakia { margin: 6px 0 0; }
+.hero-zenbakia b { font-size: 5rem; }
+.hero-erreka { font-size: 1.15rem; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
+.hero-erreka b { color: var(--acc2); font-size: 1.5rem; font-weight: 800; margin-right: 4px; }
+
+/* egutegi erreala */
+.kal-txartela { padding: 14px 12px 16px; margin-top: 12px; }
+.kal-buru { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; text-align: center; }
+.kal-buru b { display: block; font-size: 1.3rem; font-weight: 800; }
+.kal-buru small { color: var(--mute); font-size: .9rem; }
+.kal-gezia { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--card2); border: 1px solid var(--line); }
+.kal-gezia svg { width: 20px; height: 20px; fill: none; stroke: var(--acc2); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.kal-sareta { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.kal-aste { text-align: center; color: var(--mute); font-size: .85rem; font-weight: 700; padding-bottom: 4px; }
+.kal-egun { aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; background: var(--card2); border: 1px solid var(--line); color: #c3c8d4; font-size: 1.05rem; font-weight: 700; }
+.kal-egun.egina { background: linear-gradient(135deg, var(--acc2), var(--acc)); color: #0a0b0f; border-color: transparent; }
+.kal-egun.gaur { box-shadow: 0 0 0 2px var(--acc) inset; color: #fff; }
+.kal-egun.gaur.egina { color: #0a0b0f; box-shadow: 0 0 0 2px #fff inset; }
+
+/* ariketa: azalpen argiagoa */
+.azalpena .nola { margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; }
+.azalpena li { font-size: 1.05rem; line-height: 1.45; gap: 12px; }
+.azalpena li::before { width: 28px; height: 28px; border-radius: 50%; font-size: 1rem; font-weight: 800; }
+.azalpena .aholkua { font-size: 1rem; }
+.ariketa-izena h2 { font-size: 1.7rem; font-weight: 800; line-height: 1.15; }
+.ariketa-izena small { font-size: .95rem; font-weight: 600; }
+.krono-gida { margin: 8px 18px 0; text-align: center; line-height: 1.4; }
+.krono-gida b { display: block; font-size: 1.15rem; font-weight: 800; color: var(--acc2); }
+.krono-gida span { display: block; margin-top: 2px; font-size: .95rem; color: var(--mute); }
+.musika-azala { margin: 8px 2px 0; }
+
+
+/* Irakurgarritasuna: testuak ez dira elementuen gainera jarriko pantaila estuetan. */
+.txartela, .lerroa, .lerro-testua, .nork, .nor, .erangoa-goi,
+.fokua-lerroa, .hilabete-buru, .goiburua, .txapak {
+  min-width: 0;
+}
+.lerro-testua, .nork, .nor, .txartela small, .txartela p {
+  overflow-wrap: anywhere;
+}
+.erangoa-goi {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.erangoa-goi > div {
+  min-width: 0;
+  flex: 1 1 120px;
+}
+.erangoa-goi > span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.hero-erreka {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.hero-erreka b {
+  display: inline-block;
+  line-height: 1.2;
+}
+.txapa {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+@media (max-width: 380px) {
+  .hero-zenbakia b { font-size: 4.2rem; }
+  .erangoa-goi b { font-size: 1.15rem; }
+  .erangoa-goi span { font-size: .85rem; }
+}
