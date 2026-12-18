@@ -1,0 +1,9 @@
+KREDITUAK
+
+Proiektu honen garapenean parte hartu dutenak:
+
+Andoni Etxeberria — Proiektuaren sortzailea eta arduraduna.
+ChatGPT (OpenAI) — Garapenean, testuen zuzenketan eta laguntza teknikoan.
+Claude (Anthropic) — Garapenean eta laguntza teknikoan.
+
+© 2026 Andoni Etxeberria. Eskubide guztiak erreserbatuta.

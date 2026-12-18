@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Eraldatu</title>
+  <meta name="theme-color" content="#0a0b0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Eraldatu">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-maila="1">
+
+  <!-- Logotipoa: sua, energia eta eraldaketaren ikurra (emoji-estiloa) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gA" x1="0" y1="0" x2="0.3" y2="1">
+        <stop offset="0" style="stop-color:#ffcf4d"/>
+        <stop offset="0.55" style="stop-color:var(--acc2)"/>
+        <stop offset="1" style="stop-color:var(--acc)"/>
+      </linearGradient>
+      <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:#fff3c4"/>
+        <stop offset="1" style="stop-color:#ffb23d"/>
+      </linearGradient>
+      <symbol id="logoa" viewBox="0 0 100 100">
+        <path d="M50 93 C27 93 13 76 13 57 C13 40 21 28 29 16 C28 29 37 34 40 24 C43 13 51 3 55 1 C51 16 61 22 67 35 C73 47 77 55 75 65 C81 59 83 48 81 37 C91 48 93 63 87 75 C80 90 66 93 50 93 Z" fill="url(#gA)"/>
+        <path d="M50 83 C39 83 31 73 31 61 C31 51 37 43 43 35 C43 45 49 47 49 39 C49 33 53 27 55 25 C53 33 59 37 63 45 C67 53 69 59 66 66 C64 61 61 57 59 57 C61 65 61 72 50 83 Z" fill="url(#gB)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="atzeko" aria-hidden="true"><i class="argia"></i><i class="marra m1"></i><i class="marra m2"></i></div>
+
+  <main id="app">
+
+    <!-- 1 · ongietorria -->
+    <section id="hasiera" class="pantaila aktibo">
+      <div class="hasiera-edukia">
+        <div class="logo-handia"><svg viewBox="0 0 100 100"><use href="#logoa"/></svg></div>
+        <h1 class="izenburua">Eraldatu</h1>
+        <p class="lemma">Eraldatu zaitez. Egunero.</p>
+      </div>
+      <div class="behe-botoia"><button class="btn" id="btnHasi"><span>Hasi</span></button></div>
+    </section>
+
+    <!-- 2 · profila: izena eta adina -->
+    <section id="izena" class="pantaila">
+      <header class="goiburua">
+        <button class="atzera" id="btnIzenaAtzera" aria-label="Atzera" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2>Zure profila</h2><span class="hutsa"></span>
+      </header>
+      <div class="edukia">
+        <h2 class="titulua">Nor zara?</h2>
+        <p class="azpi">Sartu zure izena eta adina. Zuretzat egokitutako plana prestatuko dugu.</p>
+        <label class="eremua"><span>Izena</span><input id="inIzena" type="text" autocomplete="given-name" maxlength="24" placeholder="Sartu zure izena"></label>
+        <label class="eremua eremua-sliderra">
+          <span>Adina</span>
+          <div class="adina-irak"><b id="adinaBalioa">45</b><small>urte</small></div>
+          <input id="inAdina" type="range" min="12" max="100" step="1" value="45">
+          <div class="adina-eskala"><span>12</span><span>100</span></div>
+        </label>
+        <p class="errorea" id="izenaErrorea"></p>
+        <p class="oharra">Adinaren arabera ariketak eta intentsitatea egokitzen dira. Datuak zure telefonoan bakarrik gordetzen dira.</p>
+      </div>
+      <div class="behe-botoia"><button class="btn" id="btnIzenaJarraitu"><span>Jarraitu</span></button></div>
+    </section>
+
+    <!-- 3 · mezu berezia (izen jakin batekin soilik) -->
+    <section id="mezua" class="pantaila">
+      <div class="hasiera-edukia mezu-edukia">
+        <div class="mezu-txartela">
+          <small>Zuretzat</small>
+          <h2 id="mezuIzenburua"></h2>
+          <div id="mezuTestua"></div>
+          <p class="sinadura" id="mezuSinadura"></p>
+        </div>
+      </div>
+      <div class="behe-botoia"><button class="btn" id="btnMezuaJarraitu"><span id="btnMezuaTestua">Jarraitu</span></button></div>
+    </section>
+
+    <!-- 4 · arloa (zer lantzea nahi den) -->
+    <section id="arloa" class="pantaila">
+      <header class="goiburua">
+        <button class="atzera" id="btnArloaAtzera" aria-label="Atzera" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2>Zure helburua</h2><span class="hutsa"></span>
+      </header>
+      <div class="edukia">
+        <h2 class="titulua">Zer hobetu nahi duzu?</h2>
+        <p class="azpi">Plana horren arabera sortuko da. Gero Ezarpenetan aldatu dezakezu.</p>
+        <div id="arloZerrenda" class="arlo-zerrenda"></div>
+      </div>
+      <div class="behe-botoia"><button class="btn" id="btnArloaJarraitu"><span>Gorde eta jarraitu</span></button></div>
+    </section>
+
+    <!-- 5 · menu nagusia -->
+    <section id="menua" class="pantaila">
+      <header class="goiburua">
+        <div class="marka-taldea">
+          <div class="marka"><svg viewBox="0 0 100 100"><use href="#logoa"/></svg><b>Eraldatu</b></div>
+        </div>
+        <button class="ezarpen-botoia" data-joan="ezarpenak" aria-label="Ezarpenak"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M4.2 7.4l2.2 1.3M17.6 15.3l2.2 1.3M4.2 16.6l2.2-1.3M17.6 8.7l2.2-1.3"/></svg></button>
+      </header>
+      <div class="edukia" id="menuEdukia"></div>
+      <div class="behe-botoia"><button class="btn" id="btnEguna"><span id="btnEgunaTestua">Eguna hasi</span></button></div>
+    </section>
+
+    <!-- 6 · egutegia -->
+    <section id="egutegia" class="pantaila">
+      <header class="goiburua"><button class="atzera" data-joan="menua" aria-label="Atzera"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Egutegia</h2><span class="hutsa"></span></header>
+      <div class="edukia" id="egutegiEdukia"></div>
+    </section>
+
+    <!-- 7 · aurrerapena -->
+    <section id="aurrerapena" class="pantaila">
+      <header class="goiburua"><button class="atzera" data-joan="menua" aria-label="Atzera"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Nire aurrerapena</h2><span class="hutsa"></span></header>
+      <div class="edukia" id="aurrerapenEdukia"></div>
+    </section>
+
+    <!-- 8 · ezarpenak -->
+    <section id="ezarpenak" class="pantaila">
+      <header class="goiburua"><button class="atzera" data-joan="menua" aria-label="Atzera"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Ezarpenak</h2><span class="hutsa"></span></header>
+      <div class="edukia" id="ezarpenEdukia"></div>
+    </section>
+
+    <!-- 9 · eguneko plana -->
+    <section id="eguna" class="pantaila">
+      <header class="goiburua"><button class="atzera" data-joan="menua" aria-label="Atzera"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="egunaIzenburua">Gaurko plana</h2><span class="hutsa"></span></header>
+      <div class="edukia" id="egunaEdukia"></div>
+      <div class="behe-botoia"><button class="btn" id="btnPlanaHasi"><span>Entrenamendua hasi</span></button></div>
+    </section>
+
+    <!-- 10 · ariketaren aurrebista -->
+    <section id="aurrebista" class="pantaila">
+      <header class="goiburua"><button class="atzera" id="btnAurreAtzera" aria-label="Menura"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="aurrerapen-puntuak" id="puntuak"></div><span class="txapa" id="aurreZenbakia">1/8</span></header>
+      <div class="irudi-kutxa" id="aurreGifKutxa"></div>
+      <div class="ariketa-izena"><small id="aurreMota"></small><h2 id="aurreIzena"></h2>
+        <div class="txapak"><span class="txapa argia" id="aurreIraupena"></span><span class="txapa argia" id="aurreErrep" hidden></span><span class="txapa argia" id="aurreAldea" hidden>Alde bakoitzean</span></div></div>
+      <div class="txartela azalpena" id="aurreAzalpena"></div>
+      <div class="behe-botoia"><button class="btn" id="btnAriketaHasi"><span>Ariketa hasi</span></button></div>
+    </section>
+
+    <!-- 11 · kronometroa -->
+    <section id="kronometroa" class="pantaila">
+      <header class="goiburua"><button class="atzera" id="btnKronoAtzera" aria-label="Utzi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="aurrerapen-puntuak" id="puntuakK"></div><span class="txapa" id="kronoZenbakia">1/8</span></header>
+      <div class="irudi-kutxa txikia" id="kronoGifKutxa"></div>
+      <div class="ariketa-izena"><h2 id="kronoIzena"></h2></div>
+      <p class="krono-gida" id="kronoGida"></p>
+      <div class="eraztun-eremua">
+        <div class="eraztuna" id="eraztuna">
+          <svg viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="88" class="eraztun-hondoa"/>
+            <circle cx="100" cy="100" r="88" class="eraztun-aurrera" id="eraztunAurrera" stroke="url(#gA)"/>
+          </svg>
+          <div class="eraztun-zenbakia"><b id="kronoSegundoak">30</b><small id="kronoMezua">Hasi zaitez!</small></div>
+        </div>
+      </div>
+      <div class="kontrolak">
+        <button class="botoi-borobila" id="btnPausa" aria-label="Pausatu"><svg viewBox="0 0 24 24" id="ikPausa"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+        <button class="btn bigarren" id="btnHurrengoa"><span>Hurrengoa</span></button>
+      </div>
+      <p class="hurrengo-oharra" id="kronoHurrengoa"></p>
+    </section>
+
+    <!-- 12 · amaiera -->
+    <section id="amaiera" class="pantaila">
+      <div class="hasiera-edukia">
+        <div class="logo-handia saria"><svg viewBox="0 0 100 100"><use href="#logoa"/></svg></div>
+        <h1 class="izenburua txikia" id="amaieraIzenburua">Eguna osatuta</h1>
+        <p class="lemma" id="amaieraTestua"></p>
+        <div class="amaiera-datuak" id="amaieraDatuak"></div>
+        <div class="amaiera-lorpenak" id="amaieraLorpenak"></div>
+      </div>
+      <div class="behe-botoia"><button class="btn" id="btnAmaieraMenua"><span>Menura</span></button></div>
+    </section>
+
+  </main>
+
+  <div id="modala" class="modala" hidden>
+    <div class="modal-kutxa">
+      <h3 id="modalIzenburua"></h3>
+      <p id="modalTestua"></p>
+      <div class="modal-botoiak">
+        <button class="btn bigarren" id="modalEz"><span>Utzi</span></button>
+        <button class="btn" id="modalBai"><span>Ados</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <canvas id="konfeti"></canvas>
+
+  <script src="js/rutinak.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
